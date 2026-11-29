@@ -156,9 +156,11 @@
   // (validation/pcal.js: train/test with direction-agreement and test-error gates). Other cartridges stay at 1 and keep
   // the wide pressure band. Re-run after a web/data.js rebuild or a model change.
   var PCAL = {
-    '223 Remington (typical)': 1.204, '224 Valkyrie (typical)': 1.297, '243 Winchester (typical)': 1.154,
-    '260 Remington (typical)': 1.116, '6mm GT (typical)': 0.922, '10mm Auto (typical)': 1.326,
-    '40 S&W (typical)': 1.167, '45 S&W Schofield (typical)': 1.156
+    '223 Remington (typical)': 1.161, '224 Valkyrie (typical)': 1.286, '243 Winchester (typical)': 1.108,
+    '260 Remington (typical)': 1.071, '6mm GT (typical)': 0.922, '6.5 Grendel (typical)': 0.957,
+    '300 AAC Blackout (typical)': 1.068, '300 WSM (typical)': 0.9, '303 British (typical)': 0.961,
+    '10mm Auto (typical)': 1.33, '357 SIG (typical)': 1.144, '40 S&W (typical)': 1.272,
+    '45 ACP (typical)': 1.09, '45 S&W Schofield (typical)': 1.156, '9mm Luger (typical)': 1.294
   };
   function applyCaliber(c) {
     S.caliberName = c.name; S.caselen = c.caselen; S.oal = c.oal || S.oal; S.casevol = c.casevol || c.casevolGrH2O * E.GRH2O_CM3;
