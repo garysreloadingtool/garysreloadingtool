@@ -448,7 +448,12 @@
       if (_qc) {
         var _qn = _qc.toLowerCase();
         var _qi = lists.calibers.findIndex(function (c) { var nm = (c.name || '').toLowerCase(); return nm === _qn || nm === _qn + ' (typical)'; });
-        if (_qi >= 0) { applyCaliber(lists.calibers[_qi]); S.title = ''; populate(); compute(); }
+        if (_qi >= 0) {
+          applyCaliber(lists.calibers[_qi]); S.title = '';
+          try { var _bl = all('projectiles').filter(function (p) { return S.groove && Math.abs(p.dia - S.groove) < 0.2; });
+            if (_bl.length && !_bl.some(function (p) { return p.name === S.projName; })) applyProjectile(_bl[0]); } catch (e2) {}
+          populate(); compute();
+        }
       }
     } catch (e) {}
     ['loadType', 'loadCal'].forEach(function (id) { if ($(id)) $(id).onchange = function (e) { store.set(id, e.target.value); populate(); }; });
