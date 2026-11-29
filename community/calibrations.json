@@ -1,6 +1,51 @@
 {
  "format": "GarysReloadingTool-community",
  "version": 1,
- "updated": "2026-11-21",
- "records": []
+ "updated": "2026-11-29",
+ "records": [
+  {
+   "id": "ci-smoke-test",
+   "sharedAt": "2026-11-29",
+   "make": "CI SMOKE TEST - delete me",
+   "model": "workflow self-check",
+   "submittedBy": "ci-smoke-test",
+   "notes": "Disposable automated smoke test of the community-submission workflow. Not real load data.",
+   "barrel": 610,
+   "twist": 254,
+   "T": 21,
+   "ambient": 20,
+   "casevol": 3.5,
+   "oal": 28,
+   "baCal": 1,
+   "load": {
+    "caliberName": "CI Smoke Test",
+    "projName": "Test 124 gr FMJ",
+    "powderName": "Test Powder",
+    "caselen": 19.15,
+    "groove": 9.02,
+    "pmax": 2410,
+    "ps": 250,
+    "mp": 8.04,
+    "blen": 15,
+    "Ba": 1,
+    "Qex": 4000,
+    "k": 1.25,
+    "pc": 1500,
+    "pcd": 1000,
+    "eta": 1
+   },
+   "shots": [
+    {
+     "mc": 0.35,
+     "v": [
+      360,
+      362,
+      358
+     ]
+    }
+   ],
+   "name": "CI SMOKE TEST - delete me workflow self-check CI Smoke Test Test Powder",
+   "issue": 1
+  }
+ ]
 }
