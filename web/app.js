@@ -442,6 +442,15 @@
     $('selCaliber').onchange = function (e) { if (e.target.value !== '') { applyCaliber(lists.calibers[e.target.value]); S.title = ''; populate(); compute(); } };
     $('selProjectile').onchange = function (e) { if (e.target.value !== '') { applyProjectile(lists.projectiles[e.target.value]); S.title = ''; syncSelects(); compute(); } };
     $('selPowder').onchange = function (e) { if (e.target.value !== '') { applyPowder(lists.powders[e.target.value]); S.title = ''; syncSelects(); compute(); } };
+    // Deep link: /?cartridge=<name> preselects a caliber (used by the /cartridge/* content pages).
+    try {
+      var _qc = new URLSearchParams(location.search).get('cartridge');
+      if (_qc) {
+        var _qn = _qc.toLowerCase();
+        var _qi = lists.calibers.findIndex(function (c) { var nm = (c.name || '').toLowerCase(); return nm === _qn || nm === _qn + ' (typical)'; });
+        if (_qi >= 0) { applyCaliber(lists.calibers[_qi]); S.title = ''; populate(); compute(); }
+      }
+    } catch (e) {}
     ['loadType', 'loadCal'].forEach(function (id) { if ($(id)) $(id).onchange = function (e) { store.set(id, e.target.value); populate(); }; });
     if ($('loadSearch')) $('loadSearch').oninput = function () { populate(); };
     if ($('projDia')) $('projDia').onchange = function (e) { store.set('projDia', e.target.value); populate(); };

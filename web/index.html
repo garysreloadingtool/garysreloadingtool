@@ -31,7 +31,7 @@
     var q = location.search, ua = navigator.userAgent || '';
     if (/[?&]desktop=1/.test(q)) { try { sessionStorage.setItem('grt.forceDesktop', '1'); } catch (e) {} return; }
     var force = false; try { force = sessionStorage.getItem('grt.forceDesktop') === '1'; } catch (e) {}
-    if (!force && /Mobi|Android|iPhone|iPad|iPod|Opera Mini|IEMobile|webOS|BlackBerry/i.test(ua)) location.replace('mobile.html');
+    if (!force && /Mobi|Android|iPhone|iPad|iPod|Opera Mini|IEMobile|webOS|BlackBerry/i.test(ua)) location.replace('mobile.html' + location.search + location.hash);
   })();
 </script>
 <link rel="stylesheet" href="style.css">
