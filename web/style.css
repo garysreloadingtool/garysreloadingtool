@@ -102,3 +102,4 @@ body.gated #app { visibility: hidden; }
 /* small utilities (used instead of inline style attributes, which the CSP blocks) */
 .mt6 { margin-top: 6px; } .mt8 { margin-top: 8px; } .mt10 { margin-top: 10px; } .mtauto { margin-top: auto; }
 .flex1 { flex: 1; } .pad8 { padding: 8px; } .nocase { text-transform: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
