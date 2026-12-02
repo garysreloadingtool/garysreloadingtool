@@ -398,21 +398,24 @@
 
   // ---------- selects ----------
   var lists = {};
-  function populate() {
+  function populate(blankLoad) {
     fillDia();
     lists.loads = loadList(); lists.calibers = all('calibers'); lists.powders = all('powders'); lists.projectiles = projList();
-    var nAll = DB.loads.length + comm.loads.length;
-    fillSelect($('selLoad'), lists.loads, 'Example loads (' + (lists.loads.length < nAll ? lists.loads.length + ' of ' + nAll : nAll) + ')…');
+    fillSelect($('selLoad'), lists.loads, 'Select a load');
     fillSelect($('selCaliber'), lists.calibers, 'Caliber (' + lists.calibers.length + ')…');
     fillSelect($('selProjectile'), lists.projectiles, 'Bullet (' + lists.projectiles.length + ')…');
     fillSelect($('selPowder'), lists.powders, 'Powder (' + lists.powders.length + ')…');
-    syncSelects();
+    syncSelects(blankLoad);
   }
-  function syncSelects() {
+  function syncSelects(blankLoad) {
     var ls = $('selLoad'), x = ls.querySelector('option[data-cur]'); if (x) x.remove();
-    var li = S.title ? lists.loads.findIndex(function (l) { return l.name === S.title; }) : -1;
-    if (li < 0 && S.title) { x = document.createElement('option'); x.value = 'cur'; x.dataset.cur = 1; x.textContent = S.title; ls.appendChild(x); }
-    ls.value = li >= 0 ? li : S.title ? 'cur' : '';
+    if (blankLoad) {
+      ls.value = '';
+    } else {
+      var li = S.title ? lists.loads.findIndex(function (l) { return l.name === S.title; }) : -1;
+      if (li < 0 && S.title) { x = document.createElement('option'); x.value = 'cur'; x.dataset.cur = 1; x.textContent = S.title; ls.appendChild(x); }
+      ls.value = li >= 0 ? li : S.title ? 'cur' : '';
+    }
     [['selCaliber', 'calibers', 'caliberName'], ['selProjectile', 'projectiles', 'projName'], ['selPowder', 'powders', 'powderName']].forEach(function (a) {
       var i = lists[a[1]].findIndex(function (x) { return x.name === S[a[2]]; }); $(a[0]).value = i >= 0 ? i : '';
     });
@@ -456,7 +459,7 @@
         }
       }
     } catch (e) {}
-    ['loadType', 'loadCal'].forEach(function (id) { if ($(id)) $(id).onchange = function (e) { store.set(id, e.target.value); populate(); }; });
+    ['loadType', 'loadCal'].forEach(function (id) { if ($(id)) $(id).onchange = function (e) { store.set(id, e.target.value); populate(true); }; });
     if ($('loadSearch')) $('loadSearch').oninput = function () { populate(); };
     if ($('projDia')) $('projDia').onchange = function (e) { store.set('projDia', e.target.value); populate(); };
     $('btnUnits').onclick = function () { imperial = !imperial; store.set('imperial', imperial); $('btnUnits').textContent = imperial ? 'Imperial' : 'Metric'; buildFields(); render(); };
